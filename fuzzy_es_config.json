@@ -1,0 +1,301 @@
+{
+  "metadata": {
+    "system_name": "Fuzzy ES Mamdani \u2014 Smart Grid Stability",
+    "inference_type": "Mamdani",
+    "defuzzification": "Centroid (COG)",
+    "created_at": "2026-05-11T21:37:23.955248",
+    "threshold": 0.5,
+    "metrics_test": {
+      "Accuracy": 0.669,
+      "Precision": 0.5315315315315315,
+      "Recall": 0.5808720112517581,
+      "F1-Score": 0.5551075268817204,
+      "ROC-AUC": 0.7465402917033559
+    }
+  },
+  "membership_functions": {
+    "avg_tau": {
+      "universe": [
+        0,
+        10
+      ],
+      "fast": [
+        0,
+        0,
+        4.5
+      ],
+      "medium": [
+        3,
+        5.5,
+        8
+      ],
+      "slow": [
+        6.5,
+        10,
+        10
+      ]
+    },
+    "avg_g": {
+      "universe": [
+        0,
+        1
+      ],
+      "low": [
+        0,
+        0,
+        0.45
+      ],
+      "medium": [
+        0.3,
+        0.55,
+        0.8
+      ],
+      "high": [
+        0.65,
+        1,
+        1
+      ]
+    },
+    "total_p": {
+      "universe": [
+        0,
+        14
+      ],
+      "light": [
+        0,
+        0,
+        6
+      ],
+      "normal": [
+        4,
+        7,
+        10
+      ],
+      "heavy": [
+        8,
+        14,
+        14
+      ]
+    },
+    "stability": {
+      "universe": [
+        0,
+        1
+      ],
+      "unstable": [
+        0,
+        0,
+        0.45
+      ],
+      "marginal": [
+        0.3,
+        0.5,
+        0.7
+      ],
+      "stable": [
+        0.55,
+        1,
+        1
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": 1,
+      "if": {
+        "avg_tau": "fast",
+        "avg_g": "low",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "stable"
+      }
+    },
+    {
+      "id": 2,
+      "if": {
+        "avg_tau": "fast",
+        "avg_g": "low",
+        "total_p": "normal"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "stable"
+      }
+    },
+    {
+      "id": 3,
+      "if": {
+        "avg_tau": "fast",
+        "avg_g": "medium",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "stable"
+      }
+    },
+    {
+      "id": 4,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "low",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "stable"
+      }
+    },
+    {
+      "id": 5,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "medium",
+        "total_p": "normal"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 6,
+      "if": {
+        "avg_tau": "fast",
+        "avg_g": "high",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 7,
+      "if": {
+        "avg_tau": "slow",
+        "avg_g": "low",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 8,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "high",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 9,
+      "if": {
+        "avg_tau": "fast",
+        "avg_g": "medium",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 10,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "low",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 11,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "medium",
+        "total_p": "light"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "marginal"
+      }
+    },
+    {
+      "id": 12,
+      "if": {
+        "avg_tau": "slow",
+        "avg_g": "high",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "unstable"
+      }
+    },
+    {
+      "id": 13,
+      "if": {
+        "avg_tau": "slow",
+        "avg_g": "high",
+        "total_p": "normal"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "unstable"
+      }
+    },
+    {
+      "id": 14,
+      "if": {
+        "avg_tau": "slow",
+        "avg_g": "medium",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "unstable"
+      }
+    },
+    {
+      "id": 15,
+      "if": {
+        "avg_tau": "medium",
+        "avg_g": "high",
+        "total_p": "heavy"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "unstable"
+      }
+    },
+    {
+      "id": 16,
+      "if": {
+        "avg_tau": "slow",
+        "avg_g": "medium",
+        "total_p": "normal"
+      },
+      "operator": "AND",
+      "then": {
+        "stability": "unstable"
+      }
+    }
+  ],
+  "feature_aggregation": {
+    "avg_tau": "mean(tau1..tau4)",
+    "avg_g": "mean(g1..g4)",
+    "total_p": "sum(|p1|..|p4|)"
+  }
+}
